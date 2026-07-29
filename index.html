@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirango Pay - Launching Soon</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            /* Mirango Brand Colors: Dark Blue (#0f2537) mixed with Orange accents (#e86b24) */
+            background-color: #0d1b2a;
+            background: radial-gradient(circle at center, #1b3a5b 0%, #0a1118 100%);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseRing {
+            0%, 100% { transform: translateY(-50%) rotate(15deg) scaleY(0.4) scale(1); opacity: 0.5; }
+            50% { transform: translateY(-50%) rotate(15deg) scaleY(0.4) scale(1.05); opacity: 0.8; }
+        }
+        
+        @keyframes pulseRingRight {
+            0%, 100% { transform: translateY(-50%) rotate(-15deg) scaleY(0.4) scale(1); opacity: 0.5; }
+            50% { transform: translateY(-50%) rotate(-15deg) scaleY(0.4) scale(1.05); opacity: 0.8; }
+        }
+
+        @keyframes floatDevice {
+            0%, 100% { margin-top: 0; }
+            50% { margin-top: -25px; }
+        }
+
+        @keyframes rotate3D {
+            0% { transform: rotateY(0deg) rotateX(2deg); }
+            100% { transform: rotateY(360deg) rotateX(2deg); }
+        }
+
+        @keyframes rotate3DReverse {
+            0% { transform: rotateY(360deg) rotateX(2deg); }
+            100% { transform: rotateY(0deg) rotateX(2deg); }
+        }
+
+        @keyframes swooshSpin {
+            0% { transform: rotate(20deg) scaleY(0.3) rotateZ(0deg); }
+            100% { transform: rotate(20deg) scaleY(0.3) rotateZ(360deg); }
+        }
+
+        @keyframes swooshSpinReverse {
+            0% { transform: rotate(-20deg) scaleY(0.3) rotateZ(360deg); }
+            100% { transform: rotate(-20deg) scaleY(0.3) rotateZ(0deg); }
+        }
+
+        /* --- Background Glow Rings (Mirango Theme) --- */
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .ring-left {
+            width: 600px;
+            height: 600px;
+            border: 8px solid #2873b9;
+            left: -150px;
+            top: 50%;
+            box-shadow: 0 0 60px rgba(40, 115, 185, 0.5), inset 0 0 60px rgba(40, 115, 185, 0.5);
+            animation: pulseRing 6s infinite ease-in-out;
+        }
+
+        .ring-right {
+            width: 600px;
+            height: 600px;
+            border: 8px solid #e86b24;
+            right: -150px;
+            top: 50%;
+            box-shadow: 0 0 60px rgba(232, 107, 36, 0.5), inset 0 0 60px rgba(232, 107, 36, 0.5);
+            animation: pulseRingRight 6s infinite ease-in-out 1s;
+        }
+
+        /* --- Main Content Container --- */
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+        }
+
+        .content > * {
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .content .logo-container { animation-delay: 0.2s; }
+        .content .launching-soon { animation-delay: 0.4s; }
+        .content .main-headline { animation-delay: 0.6s; }
+        .content .available-pill { animation-delay: 0.8s; }
+        .content .store-badges { animation-delay: 1.0s; }
+        .content .tagline { animation-delay: 1.2s; }
+        .content .form-group { animation-delay: 1.4s; }
+
+        /* --- Logo Styles --- */
+        .logo-container {
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 24px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .main-logo {
+            max-width: 200px;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Typography --- */
+        .launching-soon {
+            color: #5bb4ff;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            margin-top: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .main-headline {
+            color: #ffffff;
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 500px;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .available-pill {
+            background-color: #e86b24;
+            color: #ffffff;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(232, 107, 36, 0.4);
+        }
+
+        /* --- Store Badges --- */
+        .store-badges {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            background-color: #000;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            width: 140px;
+            height: 45px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        
+        .badge-text { display: flex; flex-direction: column; text-align: left; }
+        .badge-text .small { font-size: 8px; line-height: 1; }
+        .badge-text .large { font-size: 12px; font-weight: 600; line-height: 1.2; }
+
+        /* --- Tagline & Form --- */
+        .tagline {
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 5px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 400px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .form-group input {
+            border: none;
+            outline: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            flex-grow: 1;
+            font-size: 14px;
+            color: #333;
+            background: transparent;
+        }
+
+        .form-group button {
+            background-color: #2873b9;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .form-group button:hover {
+            background-color: #1f5a91;
+        }
+
+        /* --- Realistic 3D Phones Base (Thick Profile) --- */
+        .phone-container {
+            position: absolute;
+            top: 50%;
+            width: 270px;
+            height: 550px;
+            z-index: 5;
+            perspective: 2500px;
+            animation: floatDevice 6s ease-in-out infinite;
+        }
+
+        .phone-left { left: 8%; transform: translateY(-50%); }
+        .phone-right { right: 8%; transform: translateY(-50%); animation-delay: -3s; }
+
+        .phone-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .phone-left .phone-inner { animation: rotate3D 16s infinite linear; }
+        .phone-right .phone-inner { animation: rotate3DReverse 16s infinite linear; }
+
+        /* Metallic Frame Layers */
+        .phone-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 45px;
+            background: linear-gradient(145deg, #a8a9ad, #6b6b6d);
+            border: 1px solid #999;
+        }
+        
+        .phone-right .phone-layer {
+            background: linear-gradient(145deg, #2a2a2a, #111);
+            border: 1px solid #222;
+        }
+
+        .layer-1 { transform: translateZ(12px); }
+        .layer-2 { transform: translateZ(9px); }
+        .layer-3 { transform: translateZ(6px); }
+        .layer-4 { transform: translateZ(3px); }
+        .layer-5 { transform: translateZ(0px); }
+        .layer-6 { transform: translateZ(-3px); }
+        .layer-7 { transform: translateZ(-6px); }
+        .layer-8 { transform: translateZ(-9px); }
+        .layer-9 { transform: translateZ(-12px); }
+        .layer-10 { transform: translateZ(-15px); }
+
+        .phone-front, .phone-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 45px;
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .phone-front {
+            background-color: #fff;
+            border: 12px solid #000;
+            transform: translateZ(14px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Glass Reflection Overlay */
+        .glare {
+            position: absolute;
+            top: -50%; left: -50%; right: -50%; bottom: -50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 70%);
+            z-index: 20;
+            pointer-events: none;
+            transform: rotate(15deg);
+        }
+
+        /* --- IPHONE DETAILS (LEFT) --- */
+        .iphone-back {
+            background: linear-gradient(135deg, #e3e4e8, #c4c5c8);
+            transform: rotateY(180deg) translateZ(16px);
+            border: 2px solid #a8a9ad;
+        }
+
+        .dynamic-island {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 24px;
+            background-color: #000;
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        .iphone-camera-bump {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 105px;
+            height: 110px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 25px;
+            box-shadow: 3px 3px 15px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .lens {
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            background: radial-gradient(circle at 30% 30%, #333, #050505 70%);
+            border-radius: 50%;
+            border: 3px solid #e1e2e6;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+        }
+        
+        .lens-1 { top: 10px; left: 10px; }
+        .lens-2 { bottom: 10px; left: 10px; }
+        .lens-3 { top: 50%; right: 10px; transform: translateY(-50%); }
+
+        .flash {
+            position: absolute;
+            top: 20px; right: 25px;
+            width: 16px; height: 16px;
+            background: radial-gradient(circle, #fff, #f4d03f);
+            border-radius: 50%;
+            border: 2px solid #e1e2e6;
+        }
+
+        .lidar {
+            position: absolute;
+            bottom: 25px; right: 25px;
+            width: 16px; height: 16px;
+            background: #111;
+            border-radius: 50%;
+            border: 2px solid #e1e2e6;
+        }
+
+        /* --- SAMSUNG DETAILS (RIGHT) --- */
+        .samsung-back {
+            background: linear-gradient(135deg, #1f1f1f, #0a0a0a);
+            transform: rotateY(180deg) translateZ(16px);
+            border: 2px solid #333;
+        }
+
+        .samsung-punch {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle at 30% 30%, #444, #000 60%);
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .samsung-lens {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle at 30% 30%, #333, #000 70%);
+            border-radius: 50%;
+            border: 2px solid #3a3a3a;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            left: 20px;
+        }
+
+        .sl-1 { top: 25px; }
+        .sl-2 { top: 70px; }
+        .sl-3 { top: 115px; }
+
+        .samsung-flash {
+            position: absolute;
+            top: 45px;
+            left: 65px;
+            width: 12px; height: 12px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        /* --- Crystal Clear Screen Content --- */
+        .screen-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 5;
+        }
+
+        .screen-logo {
+            width: 130px;
+            height: auto;
+            margin-bottom: 8px;
+            filter: contrast(1.1) drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .screen-text {
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f2537;
+            letter-spacing: 0.5px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .screen-subtext {
+            font-size: 8px;
+            font-weight: 600;
+            color: #e86b24;
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+        
+        /* --- Floating Swoosh Effects --- */
+        .swoosh-wrapper {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1; 
+        }
+
+        .swoosh {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .phone-left .swoosh {
+            border: 5px solid transparent;
+            border-top: 8px solid #2873b9;
+            border-right: 8px solid #2873b9;
+            box-shadow: 5px -5px 25px rgba(40, 115, 185, 0.4);
+            animation: swooshSpin 8s infinite linear;
+        }
+
+        .phone-right .swoosh {
+            border: 5px solid transparent;
+            border-bottom: 8px solid #e86b24;
+            border-left: 8px solid #e86b24;
+            box-shadow: -5px 5px 25px rgba(232, 107, 36, 0.4);
+            animation: swooshSpinReverse 8s infinite linear;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Glows -->
+    <div class="ring ring-left"></div>
+    <div class="ring ring-right"></div>
+
+    <!-- Left Phone Mockup (Realistic iPhone) -->
+    <div class="phone-container phone-left">
+        <div class="swoosh-wrapper"><div class="swoosh"></div></div>
+        <div class="phone-inner">
+            <!-- Frame Thickness Layers -->
+            <div class="phone-layer layer-1"></div>
+            <div class="phone-layer layer-2"></div>
+            <div class="phone-layer layer-3"></div>
+            <div class="phone-layer layer-4"></div>
+            <div class="phone-layer layer-5"></div>
+            <div class="phone-layer layer-6"></div>
+            <div class="phone-layer layer-7"></div>
+            <div class="phone-layer layer-8"></div>
+            <div class="phone-layer layer-9"></div>
+            <div class="phone-layer layer-10"></div>
+            
+            <div class="phone-front">
+                <div class="glare"></div>
+                <div class="dynamic-island"></div>
+                <div class="screen-content">
+                    <img src="ChatGPT Image Jul 29, 2026, 03_57_29 PM - Copy.png" alt="Mirango Pay Logo" class="screen-logo">
+                    <div class="screen-text">Secure Wallet</div>
+                    <div class="screen-subtext">PAY • SEND • GROW</div>
+                </div>
+            </div>
+            
+            <div class="phone-back iphone-back">
+                <div class="glare"></div>
+                <div class="iphone-camera-bump">
+                    <div class="lens lens-1"></div>
+                    <div class="lens lens-2"></div>
+                    <div class="lens lens-3"></div>
+                    <div class="flash"></div>
+                    <div class="lidar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="content">
+        <div class="logo-container">
+            <img src="ChatGPT Image Jul 29, 2026, 03_57_29 PM - Copy.png" alt="Mirango Pay Main Logo" class="main-logo">
+        </div>
+
+        <div class="launching-soon">LAUNCHING SOON</div>
+        <h1 class="main-headline">THE FUTURE OF MIRANGO PAY IS...</h1>
+        <div class="available-pill">AVAILABLE SOON</div>
+
+        <div class="store-badges">
+            <a href="#" class="badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10c0-5.523-4.477-10-10-10zm2.254 13.924c-1.42 0-2.224-.913-3.666-.913-1.422 0-2.457.94-3.693.94-1.289 0-2.443-1.29-3.136-2.476-1.41-2.434-1.554-6.326-.08-8.544.823-1.238 2.128-1.928 3.498-1.928 1.442 0 2.45.96 3.693.96 1.22 0 2.475-.985 3.938-.985 1.157 0 2.502.504 3.327 1.69-2.915 1.706-2.442 5.922.38 7.026-.64 1.62-1.933 3.407-3.237 3.407h-1.024zm-1.09-8.498c.613-.746 1.025-1.782.913-2.822-.888.037-1.97.592-2.593 1.348-.553.66-1.037 1.72-.902 2.747.994.077 1.968-.528 2.583-1.273z"/></svg>
+                <div class="badge-text">
+                    <span class="small">Download on the</span>
+                    <span class="large">App Store</span>
+                </div>
+            </a>
+            <a href="#" class="badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M4 2v20l14.28-10z"/><path d="M20.28 11.5L18 10l-3.3 2 3.3 2 2.28-1.5a.6.6 0 0 0 0-1z"/></svg>
+                <div class="badge-text">
+                    <span class="small">GET IT ON</span>
+                    <span class="large">Google Play</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="tagline">
+            A Seamless Digital Wallet Experience <span style="color:#f1c40f;">✨</span>
+        </div>
+
+        <div class="form-group">
+            <input type="email" placeholder="Sign Up for Early Access">
+            <button>Notify Me</button>
+        </div>
+    </div>
+
+    <!-- Right Phone Mockup (Realistic Samsung) -->
+    <div class="phone-container phone-right">
+        <div class="swoosh-wrapper"><div class="swoosh"></div></div>
+        <div class="phone-inner">
+            <!-- Frame Thickness Layers -->
+            <div class="phone-layer layer-1"></div>
+            <div class="phone-layer layer-2"></div>
+            <div class="phone-layer layer-3"></div>
+            <div class="phone-layer layer-4"></div>
+            <div class="phone-layer layer-5"></div>
+            <div class="phone-layer layer-6"></div>
+            <div class="phone-layer layer-7"></div>
+            <div class="phone-layer layer-8"></div>
+            <div class="phone-layer layer-9"></div>
+            <div class="phone-layer layer-10"></div>
+
+            <div class="phone-front">
+                <div class="glare"></div>
+                <div class="samsung-punch"></div>
+                <div class="screen-content">
+                    <img src="ChatGPT Image Jul 29, 2026, 03_57_29 PM - Copy.png" alt="Mirango Pay Logo" class="screen-logo">
+                    <div class="screen-text">Secure Wallet</div>
+                    <div class="screen-subtext">PAY • SEND • GROW</div>
+                </div>
+            </div>
+            
+            <div class="phone-back samsung-back">
+                <div class="glare"></div>
+                <div class="samsung-lens sl-1"></div>
+                <div class="samsung-lens sl-2"></div>
+                <div class="samsung-lens sl-3"></div>
+                <div class="samsung-flash"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
